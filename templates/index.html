@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assignment Authenticity Checker</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <!-- Modern Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="theme-toggle">
+        <button id="theme-btn"><i class="fas fa-moon"></i></button>
+    </div>
+
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <h1>AI Authenticity <span>Checker</span></h1>
+            </div>
+            <p>Paste your text or upload a document to detect AI-generated content</p>
+        </header>
+
+        <main class="dashboard">
+            <!-- Input Section -->
+            <section class="input-section glass-panel">
+                <div class="tabs">
+                    <button class="tab active" data-tab="text">Text Input</button>
+                    <button class="tab" data-tab="file">File Upload</button>
+                </div>
+
+                <div class="tab-content" id="text-tab">
+                    <textarea id="text-input" placeholder="Paste your assignment here... (Minimum 10 words)"></textarea>
+                    <div class="word-count" id="word-count">0 words</div>
+                </div>
+
+                <div class="tab-content hidden" id="file-tab">
+                    <div class="drop-zone" id="drop-zone">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>Drag & Drop your file or <span class="browse">Browse</span></p>
+                        <input type="file" id="file-input" accept=".txt,.pdf,.docx" hidden>
+                        <p class="file-name" id="file-name"></p>
+                    </div>
+                </div>
+
+                <button class="primary-btn" id="check-btn">
+                    <span>Check Authenticity</span>
+                    <i class="fas fa-search"></i>
+                </button>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section hidden" id="results-panel">
+                <div class="glass-panel main-result">
+                    <div class="score-circle">
+                        <svg viewBox="0 0 36 36" class="circular-chart">
+                            <path class="circle-bg"
+                                d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                            />
+                            <path class="circle" id="score-circle-path"
+                                stroke-dasharray="0, 100"
+                                d="M18 2.0845
+                                a 15.9155 15.9155 0 0 1 0 31.831
+                                a 15.9155 15.9155 0 0 1 0 -31.831"
+                            />
+                            <text x="18" y="20.35" class="percentage" id="ai-percentage">0%</text>
+                        </svg>
+                    </div>
+                    <div class="result-details">
+                        <h2 id="result-label">Analyzing...</h2>
+                        <div class="confidence-bar">
+                            <div class="bar-fill" id="confidence-fill" style="width: 0%"></div>
+                        </div>
+                        <p>Confidence: <span id="confidence-val">0%</span></p>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="secondary-btn" id="download-report">
+                            <i class="fas fa-download"></i> Report
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bottom-results">
+                    <!-- Text Analysis -->
+                    <div class="glass-panel text-breakdown">
+                        <h3>Detailed Analysis</h3>
+                        <div class="stats-row">
+                            <div class="stat-box">
+                                <h4>Sentence Uniformity</h4>
+                                <p id="val-burstiness">-</p>
+                            </div>
+                            <div class="stat-box">
+                                <h4>Vocabulary Focus</h4>
+                                <p id="val-vocab">-</p>
+                            </div>
+                        </div>
+                        <div class="highlighted-text" id="highlighted-text">
+                            <!-- Sentences rendered here -->
+                        </div>
+                    </div>
+
+                    <!-- Suggestions -->
+                    <div class="glass-panel suggestions-panel">
+                        <h3>Suggestions & Insights</h3>
+                        <ul id="suggestions-list">
+                            <!-- Suggestions go here -->
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- History Sidebar/Modal trigger -->
+        <button class="history-toggle" id="history-toggle"><i class="fas fa-history"></i></button>
+
+        <!-- History Modal -->
+        <div class="modal hidden" id="history-modal">
+            <div class="modal-content glass-panel">
+                <div class="modal-header">
+                    <h2>Past Analyses</h2>
+                    <button class="close-btn" id="close-history">&times;</button>
+                </div>
+                <div class="history-list" id="history-list"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- html2pdf for report generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
